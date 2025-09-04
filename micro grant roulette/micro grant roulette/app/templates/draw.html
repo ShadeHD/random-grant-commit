@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">Configure Draw</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Total Awards</label>
+              <input class="form-control" name="num_awards" type="number" min="1" value="5" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Regional Cap per Region</label>
+              <input class="form-control" name="regional_cap" type="number" min="1" value="9999" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Applicant Cap</label>
+              <input class="form-control" name="applicant_cap" type="number" min="1" value="1" />
+            </div>
+          </div>
+          <hr />
+          <p class="text-muted">Optional category quotas. Leave blank for unlimited.</p>
+          <div class="row">
+            {% for cat in categories %}
+            <div class="col-md-4 mb-3">
+              <label class="form-label">{{ cat }} quota</label>
+              <input class="form-control" name="quota_{{ cat }}" type="number" min="0" placeholder="e.g., 2" />
+            </div>
+            {% else %}
+            <div class="col">
+              <em>No categories found yet. Add proposals to see categories here.</em>
+            </div>
+            {% endfor %}
+          </div>
+          <button class="btn btn-primary" type="submit">Run Draw</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

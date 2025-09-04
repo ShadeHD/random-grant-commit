@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-10">
+    <div class="card mb-3">
+      <div class="card-header">Results for Draw #{{ draw.id }}</div>
+      <div class="card-body">
+        <p>Seed: <code>{{ draw.seed }}</code></p>
+        <a class="btn btn-sm btn-outline-secondary" href="/audit/{{ draw.id }}">View audit JSON</a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">Winners</div>
+          <ul class="list-group list-group-flush">
+            {% for r in winners %}
+            <li class="list-group-item">#{{ r.proposal.id }} — {{ r.proposal.title }} <span class="badge bg-success">allocated</span></li>
+            {% else %}
+            <li class="list-group-item text-muted">No winners.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">Not Selected</div>
+          <ul class="list-group list-group-flush">
+            {% for r in losers %}
+            <li class="list-group-item">#{{ r.proposal.id }} — {{ r.proposal.title }} <span class="badge bg-secondary">{{ r.reason }}</span></li>
+            {% else %}
+            <li class="list-group-item text-muted">None.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

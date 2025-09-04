@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Welcome</h5>
+        <p class="card-text">A fairness-constrained randomized micro-grant allocator with reproducible audit trails.</p>
+        <ul>
+          <li>Total proposals: <strong>{{ total }}</strong></li>
+          <li>Total awarded (across all draws): <strong>{{ awarded }}</strong></li>
+        </ul>
+        <a class="btn btn-primary" href="/proposals">Submit a proposal</a>
+        <a class="btn btn-outline-secondary" href="/draw">Run a draw</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

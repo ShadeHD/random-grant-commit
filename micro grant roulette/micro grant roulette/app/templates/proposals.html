@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-5">
+    <div class="card mb-3">
+      <div class="card-header">Submit Proposal</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input class="form-control" name="title" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Applicant</label>
+            <input class="form-control" name="applicant" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <input class="form-control" name="category" placeholder="e.g., arts, science, community" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Region</label>
+            <input class="form-control" name="region" placeholder="e.g., NA, EU, APAC" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Score (0-10)</label>
+            <input type="number" step="0.1" min="0" max="10" class="form-control" name="score" value="0" />
+          </div>
+          <button class="btn btn-primary" type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header">Proposals</div>
+      <div class="card-body p-0">
+        <table class="table mb-0">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Applicant</th>
+              <th>Category</th>
+              <th>Region</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in items %}
+            <tr>
+              <td>{{ p.title }}</td>
+              <td>{{ p.applicant }}</td>
+              <td>{{ p.category }}</td>
+              <td>{{ p.region }}</td>
+              <td>{{ '%.2f'|format(p.score) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted">No proposals yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
